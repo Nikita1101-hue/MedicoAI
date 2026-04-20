@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medico Automation · Patient Risk Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── HERO / HEADER ─────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="10" fill="var(--accent)"/>
+        <path d="M11 18h3l2-5 3 10 2-7 2 2h2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Medico<em>AI</em></span>
+    </div>
+    <nav>
+      <a href="#analyzer">Analyze</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+    <div class="pulse-ring r1"></div>
+    <div class="pulse-ring r2"></div>
+    <div class="pulse-ring r3"></div>
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow">Clinical Decision Support</span>
+    <h1 class="hero-title">Patient<br/><em>Risk Analysis</em><br/>Engine</h1>
+    <p class="hero-sub">Instant cardiovascular risk stratification using blood pressure and heart rate — powered by evidence-based clinical thresholds.</p>
+    <div class="hero-badges">
+      <span class="badge badge-green">● Live Analysis</span>
+      <span class="badge badge-blue">60 Patients Loaded</span>
+      <span class="badge badge-red">Real-time Alerts</span>
+    </div>
+    <a href="#analyzer" class="cta-btn">Start Analysis →</a>
+  </div>
+  <div class="ecg-strip">
+    <svg viewBox="0 0 900 80" preserveAspectRatio="none">
+      <polyline class="ecg-line" points="
+        0,40 60,40 75,40 80,10 85,70 90,40 110,40
+        170,40 185,40 190,5 195,75 200,40 220,40
+        280,40 295,40 300,8 305,72 310,40 330,40
+        390,40 405,40 410,6 415,74 420,40 440,40
+        500,40 515,40 520,10 525,70 530,40 550,40
+        610,40 625,40 630,7 635,73 640,40 660,40
+        720,40 735,40 740,9 745,71 750,40 770,40
+        830,40 845,40 850,8 855,72 860,40 900,40
+      "/>
+    </svg>
+  </div>
+</section>
+
+<!-- ── SINGLE PATIENT ANALYZER ───────────────────────────────── -->
+<section class="section" id="analyzer">
+  <div class="container">
+    <div class="section-label">Real-time Assessment</div>
+    <h2 class="section-title">Patient Risk Analyzer</h2>
+    <p class="section-sub">Enter vital signs to instantly classify cardiovascular risk using multi-factor clinical scoring.</p>
+
+    <div class="analyzer-grid">
+      <!-- Input Panel -->
+      <div class="card input-card">
+        <div class="card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          Patient Vitals Input
+        </div>
+
+        <div class="field-group">
+          <label>Patient ID</label>
+          <input type="text" id="patientId" placeholder="e.g. PT-001" />
+        </div>
+
+        <div class="field-group">
+          <label>Age <span class="field-hint">(years)</span></label>
+          <input type="number" id="age" min="1" max="120" placeholder="45" />
+        </div>
+
+        <div class="vitals-row">
+          <div class="field-group">
+            <label>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+              Heart Rate <span class="field-hint">(bpm)</span>
+            </label>
+            <div class="input-with-unit">
+              <input type="number" id="heartRate" min="20" max="300" placeholder="72" oninput="liveUpdate()" />
+              <span class="unit">bpm</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="hrSlider" min="30" max="200" value="72" oninput="syncSlider('heartRate','hrSlider',this.value)" />
+              <div class="slider-labels"><span>30</span><span>200</span></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 10a8 8 0 018-8v8.586l3.707-3.707a1 1 0 011.414 1.414l-5 5A1 1 0 018 14V2a8 8 0 000 16z"/></svg>
+              Systolic BP <span class="field-hint">(mmHg)</span>
+            </label>
+            <div class="input-with-unit">
+              <input type="number" id="bp" min="50" max="300" placeholder="120" oninput="liveUpdate()" />
+              <span class="unit">mmHg</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="bpSlider" min="80" max="220" value="120" oninput="syncSlider('bp','bpSlider',this.value)" />
+              <div class="slider-labels"><span>80</span><span>220</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Additional Risk Factors</label>
+          <div class="checkbox-grid">
+            <label class="check-item"><input type="checkbox" id="diabetes" /> Diabetes</label>
+            <label class="check-item"><input type="checkbox" id="smoking" /> Smoking</label>
+            <label class="check-item"><input type="checkbox" id="obesity" /> Obesity</label>
+            <label class="check-item"><input type="checkbox" id="family" /> Family History</label>
+            <label class="check-item"><input type="checkbox" id="stress" /> High Stress</label>
+            <label class="check-item"><input type="checkbox" id="sedentary" /> Sedentary</label>
+          </div>
+        </div>
+
+        <button class="analyze-btn" onclick="analyzePatient()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analyze Risk
+        </button>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="card result-card" id="resultCard">
+        <div class="result-idle" id="resultIdle">
+          <div class="idle-icon">
+            <svg viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="28" stroke="var(--border)" stroke-width="2"/>
+              <path d="M10 30h8l4-10 6 20 4-12 3 5h15" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>Enter patient vitals and click <strong>Analyze Risk</strong> to see the assessment.</p>
+        </div>
+
+        <div class="result-output" id="resultOutput" style="display:none">
+          <div class="risk-badge-large" id="riskBadge"></div>
+          <div class="risk-score-block">
+            <div class="score-ring-wrap">
+              <svg class="score-ring" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" stroke="var(--border)" stroke-width="8" fill="none"/>
+                <circle cx="60" cy="60" r="52" stroke="var(--ring-color,var(--accent))" stroke-width="8" fill="none"
+                  stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round"
+                  id="scoreArc" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="score-center">
+                <span class="score-num" id="scoreNum">0</span>
+                <span class="score-label">/ 100</span>
+              </div>
+            </div>
+            <div class="score-breakdown" id="scoreBreakdown"></div>
+          </div>
+          <div class="clinical-notes" id="clinicalNotes"></div>
+          <div class="recommendation-block" id="recommendBlock"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── POPULATION DASHBOARD ───────────────────────────────────── -->
+<section class="section section-dark" id="dashboard">
+  <div class="container">
+    <div class="section-label">Fleet Overview</div>
+    <h2 class="section-title">Population Dashboard</h2>
+    <p class="section-sub">Analysis of 60 patients from the clinical dataset with risk stratification and trend insights.</p>
+
+    <div class="kpi-row" id="kpiRow"></div>
+
+    <div class="dashboard-grid">
+      <div class="card chart-card">
+        <div class="card-header">Risk Distribution</div>
+        <canvas id="riskChart" width="400" height="260"></canvas>
+      </div>
+      <div class="card chart-card">
+        <div class="card-header">BP vs Heart Rate Scatter</div>
+        <canvas id="scatterChart" width="400" height="260"></canvas>
+      </div>
+      <div class="card chart-card chart-wide">
+        <div class="card-header">Heart Rate by Patient <span class="chart-subtitle">— color coded by risk</span></div>
+        <canvas id="hrChart" width="800" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PATIENT TABLE ──────────────────────────────────────────── -->
+<section class="section" id="patients">
+  <div class="container">
+    <div class="section-label">Clinical Records</div>
+    <h2 class="section-title">Patient Registry</h2>
+    <div class="table-controls">
+      <input type="text" id="tableSearch" placeholder="Search by ID, risk…" oninput="filterTable()" />
+      <div class="filter-btns">
+        <button class="filter-btn active" onclick="filterRisk('ALL',this)">All</button>
+        <button class="filter-btn" onclick="filterRisk('CRITICAL',this)">Critical</button>
+        <button class="filter-btn" onclick="filterRisk('HIGH',this)">High</button>
+        <button class="filter-btn" onclick="filterRisk('MODERATE',this)">Moderate</button>
+        <button class="filter-btn" onclick="filterRisk('LOW',this)">Low</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="patientTable">
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th onclick="sortTable('hr')" class="sortable">Heart Rate ↕</th>
+            <th onclick="sortTable('bp')" class="sortable">Systolic BP ↕</th>
+            <th onclick="sortTable('score')" class="sortable">Risk Score ↕</th>
+            <th>Risk Level</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────── -->
+<section class="section section-dark" id="about">
+  <div class="container about-grid">
+    <div>
+      <div class="section-label">Methodology</div>
+      <h2 class="section-title">Clinical Logic</h2>
+      <p class="section-sub">Our multi-factor scoring model goes beyond simple binary thresholds — combining vital signs with age, comorbidities, and lifestyle factors for nuanced risk stratification.</p>
+      <div class="logic-steps">
+        <div class="logic-step">
+          <div class="step-num">01</div>
+          <div>
+            <strong>Vital Sign Scoring</strong>
+            <p>Heart rate and systolic BP are scored on a continuous scale using JNC 8 and ACC/AHA 2017 guidelines.</p>
+          </div>
+        </div>
+        <div class="logic-step">
+          <div class="step-num">02</div>
+          <div>
+            <strong>Age Adjustment</strong>
+            <p>Risk weight increases progressively after age 45 — cardiovascular risk doubles with each decade.</p>
+          </div>
+        </div>
+        <div class="logic-step">
+          <div class="step-num">03</div>
+          <div>
+            <strong>Comorbidity Multiplier</strong>
+            <p>Each comorbidity (diabetes, smoking, obesity, family history) adds weighted risk points to the composite score.</p>
+          </div>
+        </div>
+        <div class="logic-step">
+          <div class="step-num">04</div>
+          <div>
+            <strong>4-Tier Classification</strong>
+            <p>Final composite score maps to: Low Risk, Moderate Risk, High Risk, or Critical — with tailored clinical recommendations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="thresholds-card card">
+      <div class="card-header">Reference Thresholds</div>
+      <table class="threshold-table">
+        <thead><tr><th>Parameter</th><th>Normal</th><th>Elevated</th><th>Critical</th></tr></thead>
+        <tbody>
+          <tr><td>Heart Rate</td><td class="ok">60–100</td><td class="warn">101–120</td><td class="crit">&gt;120</td></tr>
+          <tr><td>Systolic BP</td><td class="ok">&lt;120</td><td class="warn">120–139</td><td class="crit">≥140</td></tr>
+          <tr><td>Risk Score</td><td class="ok">0–25</td><td class="warn">26–55</td><td class="crit">56–100</td></tr>
+        </tbody>
+      </table>
+      <div class="disclaimer">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+        For clinical decision support only. Always consult a qualified physician.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="10" fill="var(--accent)"/>
+        <path d="M11 18h3l2-5 3 10 2-7 2 2h2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Medico<em>AI</em></span>
+    </div>
+    <p class="footer-copy">© 2026 Medico Automation · Patient Risk Analysis Engine · Built for Netlify CI/CD</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
